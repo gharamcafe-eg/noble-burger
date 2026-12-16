@@ -383,10 +383,10 @@ ul,dl,dd,dt{list-style:none;margin:0;padding:0}
 @keyframes smk3{from{transform:translate3d(0,0,0) scale(.94)}to{transform:translate3d(7%,-10%,0) scale(1.22)}}
 @keyframes smk4{from{transform:translate3d(0,0,0) scale(1.06)}to{transform:translate3d(-8%,-9%,0) scale(1.26)}}
 /* --- the burger: photo on black + screen + radial mask = real transparency --- */
-.burger{position:absolute;z-index:2;left:50%;top:50%;width:83vw;max-width:1180px;height:auto;display:block;
+.burger{position:absolute;z-index:2;left:50%;top:50%;width:93vw;max-width:1380px;height:auto;display:block;
   transform:translate(-50%,-50%);opacity:0;animation:burgerIn 1.5s cubic-bezier(.16,1,.3,1) .1s both;
   mix-blend-mode:screen;will-change:transform,opacity;
-  filter:brightness(.88) contrast(1.14) saturate(1.07);
+  filter:brightness(.9) contrast(1.12) saturate(1.05);
   -webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 52%,#000 30%,transparent 80%);
   mask-image:radial-gradient(ellipse 62% 62% at 50% 52%,#000 30%,transparent 80%)}
 @keyframes burgerIn{from{opacity:0;transform:translate(-50%,-50%) scale(.8)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
@@ -476,7 +476,7 @@ ul,dl,dd,dt{list-style:none;margin:0;padding:0}
   .sc3-copy{grid-column:auto;max-width:none}
   .sc3-copy h2{font-size:clamp(1.7rem,7vw,2.2rem)}
   .sc3-num{font-size:clamp(62px,17vw,104px);top:-.9em}
-  .burger{width:96vw;top:36%}
+  .burger{width:118vw;top:50%}
   .smoke{inset:-4%}
   .sm{width:120vw;height:44vh}
   .sc-stage .slide{grid-template-columns:1fr;gap:16px}

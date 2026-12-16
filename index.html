@@ -405,21 +405,42 @@ ul,dl,dd,dt{list-style:none;margin:0;padding:0}
   gap:clamp(18px,5vw,64px);padding:0 clamp(18px,5vw,76px);direction:ltr}
 .sc3>*{direction:rtl}
 .tray-wrap{grid-column:1;position:relative;width:100%;max-width:620px;justify-self:center}
-.tray{position:relative;padding:clamp(7px,1.1vw,13px);border-radius:16px;border:1px solid rgba(255,255,255,.18);
+#trayWrap .tray{position:relative;padding:clamp(7px,1.1vw,13px);border-radius:16px;border:1px solid rgba(255,255,255,.18);
   background:linear-gradient(150deg,#D9ABAE 0%,#A9656C 26%,#E2BAB8 46%,#8B4E56 66%,#C68E92 86%,#9C5F66 100%);
   box-shadow:0 40px 80px -40px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.4),
              inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.38)}
-.tray::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;
+#trayWrap .tray::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;
   background:linear-gradient(205deg,rgba(255,255,255,.24),transparent 36%,rgba(0,0,0,.2))}
-.tray img{display:block;width:100%;height:auto;aspect-ratio:9/7;object-fit:cover;border-radius:7px}
 .sc3-copy{grid-column:2;position:relative;max-width:520px}
 .sc3-num{position:absolute;top:-1.02em;inset-inline-start:-.03em;z-index:-1;font-family:'Anton',Impact,sans-serif;
   font-size:clamp(70px,9.6vw,148px);line-height:.8;color:transparent;
   -webkit-text-stroke:1px rgba(197,139,60,.26);pointer-events:none}
 .sc3-copy h2{font-size:clamp(1.9rem,4.4vw,3.2rem);margin-top:10px;letter-spacing:-.025em;line-height:1.1}
+/* --- scene 03 : the tray is a product carousel --- */
+#trayShot{position:relative;width:100%;overflow:hidden;border-radius:7px;aspect-ratio:9/7;background:#15110e;touch-action:pan-y}
+#trayShot .h-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+  will-change:opacity,transform,filter;backface-visibility:hidden}
+#trayShot .h-shot.on{opacity:1}
+#trayShot.css-fade .h-shot{transition:opacity .42s var(--ease)}
+.tray-sweep{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,transparent 41%,rgba(255,248,236,.50) 48%,rgba(255,228,178,.62) 51%,rgba(255,248,236,.42) 54%,transparent 60%);
+  mix-blend-mode:screen;transform:translateX(-150%)}
+.sc3-nav{position:absolute;inset:0;pointer-events:none;z-index:4}
+.h-arrow{position:absolute;top:50%;margin-top:-23px;width:46px;height:46px;border-radius:50%;padding:0;
+  display:grid;place-items:center;pointer-events:auto;cursor:pointer;
+  background:rgba(14,12,10,.58);border:1px solid rgba(197,139,60,.5);color:var(--ivory);
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .2s var(--ease)}
+.h-arrow svg{width:20px;height:20px}
+.h-arrow:hover,.h-arrow:focus-visible{background:var(--gold);border-color:var(--gold);color:#1a1310}
+.h-arrow:active{transform:scale(.93)}
+.h-prev{right:-18px}
+.h-next{left:-18px}
+.sc3-count{display:block;margin-top:16px;font-family:'Alexandria',sans-serif;font-size:12px;letter-spacing:.16em;color:var(--taupe)}
+.sc3-count b{color:var(--gold);font-weight:700}
 .sc3-copy p{color:var(--taupe);margin-top:12px;font-size:14.5px;line-height:1.9;max-width:42ch}
 .sc3-row{display:flex;align-items:center;gap:18px;margin-top:24px;flex-wrap:wrap}
-.sc3-price{font-family:'Alexandria',sans-serif;font-weight:700;font-size:clamp(1.5rem,3.2vw,2.3rem);color:var(--gold);line-height:1}
+.sc3-price{white-space:nowrap;font-family:'Alexandria',sans-serif;font-weight:700;font-size:clamp(1.5rem,3.2vw,2.3rem);color:var(--gold);line-height:1}
 .sc3-price i{font-style:normal;font-family:'Tajawal',sans-serif;font-weight:400;font-size:13px;color:var(--taupe);margin-inline-start:7px}
 .scroll-cue{z-index:8}
 /* --- scene 04: cinematic product slider --- */
@@ -476,6 +497,11 @@ ul,dl,dd,dt{list-style:none;margin:0;padding:0}
   .sc3-copy{grid-column:auto;max-width:none}
   .sc3-copy h2{font-size:clamp(1.7rem,7vw,2.2rem)}
   .sc3-num{font-size:clamp(62px,17vw,104px);top:-.9em}
+  .h-arrow{width:40px;height:40px;margin-top:-20px}
+  .h-arrow svg{width:18px;height:18px}
+  .h-prev{right:8px}
+  .h-next{left:8px}
+  .sc3-count{margin-top:12px}
   .burger{width:118vw;top:50%}
   .smoke{inset:-4%}
   .sm{width:120vw;height:44vh}
@@ -565,20 +591,34 @@ ul,dl,dd,dt{list-style:none;margin:0;padding:0}
       <div class="sc3" id="sc3">
         <div class="tray-wrap" id="trayWrap">
           <div class="tray">
-            <img id="trayImg" src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=900&h=700&q=72&auto=format&fit=crop"
-                 alt="دبل شيز برجر" width="900" height="700" decoding="async">
+            <div class="tray-shot" id="trayShot">
+              <img class="h-shot on" id="trayImg" src="assets/hero-01.jpg" alt="دبل شيز برجر"
+                   width="1000" height="780" fetchpriority="high" decoding="async">
+              <img class="h-shot" data-src="assets/hero-02.jpg" alt="كرسبي تشيكن مقرمش" width="1000" height="780" decoding="async">
+              <img class="h-shot" data-src="assets/hero-03.jpg" alt="سموكي بي بي كيو" width="1000" height="780" decoding="async">
+              <span class="tray-sweep" id="traySweep" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="sc3-nav">
+            <button class="h-arrow h-prev" id="hPrev" type="button" aria-label="المنتج السابق" aria-controls="trayShot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+            <button class="h-arrow h-next" id="hNext" type="button" aria-label="المنتج التالي" aria-controls="trayShot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
           </div>
         </div>
         <div class="sc3-copy" id="sc3Copy">
           <span class="sc3-num" aria-hidden="true">01</span>
-          <span class="kicker">برجر · الأكثر طلبًا</span>
-          <h2>دبل شيز برجر</h2>
-          <p>قطعتين لحمة مشوية على الفحم، جبنة شيدر سايحة، مخلل وصوص نوبل.</p>
+          <span class="kicker" id="sc3Kicker">برجر · توقيع الشيف</span>
+          <h2 id="sc3Name">دبل شيز برجر</h2>
+          <p id="sc3Desc">قطعتين لحمة مشوية على الفحم، جبنة شيدر سايحة، مخلل وصوص نوبل.</p>
           <div class="sc3-row">
-            <span class="sc3-price">١٣٥<i>جنيه</i></span>
+            <span class="sc3-price" id="sc3Price">١٣٥<i>جنيه</i></span>
             <a class="btn btn-gold" href="#menu">اطلب دلوقتي
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
           </div>
+          <span class="sc3-count" id="sc3Count" aria-live="polite">١ <b>/</b> ٣</span>
         </div>
       </div>
 
@@ -1179,5 +1219,111 @@ function start(){
 })();
 </script>
 
+<script>
+/* ===== scene 03 : the hero tray is a multi-product carousel ===== */
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+var AR="٠١٢٣٤٥٦٧٨٩";
+var ar=function(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d];});};
+var reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches);
+var shot=$("#trayShot"); if(!shot) return;
+var imgs=$$(".h-shot",shot), sweep=$("#traySweep");
+var kicker=$("#sc3Kicker"), nameEl=$("#sc3Name"), descEl=$("#sc3Desc"), priceEl=$("#sc3Price"),
+    numEl=$(".sc3-num"), countEl=$("#sc3Count"), wrap=$("#trayWrap");
+var kids=$$("#sc3Copy > *").filter(function(el){ return el!==numEl; });
+var P=[
+ {num:"01",kicker:"برجر · توقيع الشيف",name:"دبل شيز برجر",
+  desc:"قطعتين لحمة مشوية على الفحم، جبنة شيدر سايحة، مخلل وصوص نوبل.",price:"١٣٥",alt:"دبل شيز برجر"},
+ {num:"02",kicker:"فراخ · مقرمش",name:"كرسبي تشيكن",
+  desc:"٤ قطع فراخ متبلة بالبهارات ومقرمشة من بره، طرية من جوه، مع صوص حار خفيف على الجنبه.",price:"١١٠",alt:"كرسبي تشيكن مقرمش"},
+ {num:"03",kicker:"برجر · الأكثر طلبًا",name:"سموكي بي بي كيو",
+  desc:"لحمة مدخنة، جبنة جودة، بصل كراميلايز وصوص باربكيو.",price:"١٤٥",alt:"سموكي بي بي كيو"}
+];
+var N=P.length, cur=0, busy=false;
+if(!window.gsap||reduce) shot.classList.add("css-fade");
+
+function load(im){
+  if(im.getAttribute("src")) return Promise.resolve(im);
+  var src=im.getAttribute("data-src");
+  return new Promise(function(res){
+    var done=function(){ res(im); };
+    im.addEventListener("load",done,{once:true});
+    im.addEventListener("error",done,{once:true});
+    im.setAttribute("src",src);
+    if(im.decode){ im.decode().then(done).catch(function(){}); }
+    setTimeout(done,2500);
+  });
+}
+function paint(n){
+  var p=P[n];
+  kicker.textContent=p.kicker; nameEl.textContent=p.name; descEl.textContent=p.desc;
+  priceEl.innerHTML=p.price+"<i>جنيه</i>";
+  if(numEl) numEl.textContent=p.num;
+  countEl.innerHTML=ar(n+1)+" <b>/</b> "+ar(N);
+  imgs[n].alt=p.alt;
+}
+function simple(n){
+  imgs.forEach(function(im,i){ im.classList.toggle("on", i===n); });
+  cur=n; paint(n); busy=false;
+}
+function go(dir){
+  if(busy) return;
+  var tl0=window.__cine;
+  if(tl0 && tl0.progress && tl0.progress()<0.995) return;   /* let the opening finish first */
+  var n=(cur+dir+N)%N;
+  busy=true;
+  load(imgs[n]).then(function(to){
+    var from=imgs[cur];
+    if(!window.gsap||reduce){ simple(n); return; }
+    var g=window.gsap;
+    var tl=g.timeline({onComplete:function(){
+      to.classList.add("on"); from.classList.remove("on");
+      g.set([to,from],{clearProps:"opacity,transform,filter,zIndex"});
+      busy=false;
+      setTimeout(function(){ imgs.forEach(load); },260);
+    }});
+    g.set(to,{zIndex:2,opacity:0,x:dir>0?64:-64,scale:.9,filter:"blur(16px)"});
+    g.set(from,{zIndex:1});
+    tl.to(from,{opacity:0,x:dir>0?-40:40,scale:1.1,filter:"blur(11px)",duration:.5,ease:"power2.in"},0)
+      .to(to,{opacity:1,x:0,scale:1,filter:"blur(0px)",duration:.95,ease:"power3.out"},.16)
+      .fromTo(sweep,{xPercent:dir>0?-150:150,opacity:0},
+                    {xPercent:dir>0?150:-150,opacity:1,duration:.95,ease:"power2.inOut",
+                     onComplete:function(){ g.set(sweep,{opacity:0}); }},.08)
+      .to(wrap,{scale:1.013,duration:.5,ease:"power2.out",yoyo:true,repeat:1},0)
+      .to(kids,{opacity:0,y:-7,duration:.13,stagger:.012,ease:"power1.in"},.42)
+      .add(function(){ paint(n); },.56)
+      .fromTo(kids,{opacity:0,y:12},{opacity:1,y:0,duration:.42,stagger:.038,ease:"power3.out"},.57);
+    if(numEl) tl.fromTo(numEl,{opacity:0,scale:.82},{opacity:1,scale:1,duration:.55,ease:"back.out(1.7)"},.56);
+    window.__swap=tl;
+    try{ var TS=new URLSearchParams(location.search).get("ts"); if(TS) tl.timeScale(+TS); }catch(e){}
+    cur=n;
+  });
+}
+var pv=$("#hPrev"), nx=$("#hNext");
+if(pv) pv.addEventListener("click",function(e){ e.preventDefault(); go(-1); });
+if(nx) nx.addEventListener("click",function(e){ e.preventDefault(); go(1); });
+document.addEventListener("keydown",function(e){
+  var t=e.target; if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+  var c=$("#sc3"); if(!c) return;
+  var r=c.getBoundingClientRect();
+  if(r.bottom<0||r.top>innerHeight) return;
+  if(e.key==="ArrowLeft"){ go(1); }
+  else if(e.key==="ArrowRight"){ go(-1); }
+});
+var sx=null;
+shot.addEventListener("touchstart",function(e){ sx=e.touches[0].clientX; },{passive:true});
+shot.addEventListener("touchend",function(e){
+  if(sx===null) return;
+  var dx=e.changedTouches[0].clientX-sx; sx=null;
+  if(Math.abs(dx)>44) go(dx<0?1:-1);
+},{passive:true});
+var sd=!!(navigator.connection&&navigator.connection.saveData);
+if(!sd) setTimeout(function(){ load(imgs[1]); },4600);
+paint(0);
+window.__hero={go:go,index:function(){return cur;}};
+})();
+</script>
 </body>
 </html>

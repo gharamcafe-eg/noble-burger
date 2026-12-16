@@ -405,19 +405,27 @@ ul,dl,dd,dt{list-style:none;margin:0;padding:0}
   gap:clamp(18px,5vw,64px);padding:0 clamp(18px,5vw,76px);direction:ltr}
 .sc3>*{direction:rtl}
 .tray-wrap{grid-column:1;position:relative;width:100%;max-width:620px;justify-self:center}
-#trayWrap .tray{position:relative;padding:clamp(7px,1.1vw,13px);border-radius:16px;border:1px solid rgba(255,255,255,.18);
-  background:linear-gradient(150deg,#D9ABAE 0%,#A9656C 26%,#E2BAB8 46%,#8B4E56 66%,#C68E92 86%,#9C5F66 100%);
-  box-shadow:0 40px 80px -40px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.4),
-             inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.38)}
-#trayWrap .tray::after{content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;
-  background:linear-gradient(205deg,rgba(255,255,255,.24),transparent 36%,rgba(0,0,0,.2))}
+#trayWrap .tray{position:relative;padding:20px 20px 54px;border:0;border-radius:26px;overflow:hidden;
+  background:none;box-shadow:none}
+#trayWrap .tray::after{content:none}
+#trayWrap .tray img{border:0!important;border-radius:0!important;background:none}
+.tray-floor{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(64% 30% at 50% 86%, rgba(206,146,64,.24), rgba(150,98,46,.10) 50%, transparent 82%),
+    linear-gradient(180deg, transparent 58%, rgba(14,9,8,.50) 82%, rgba(10,7,6,.30) 92%, transparent 100%)}
+.tray-contact{position:absolute;z-index:2;left:20%;right:20%;top:83.5%;height:11%;pointer-events:none;
+  background:radial-gradient(48% 52% at 50% 26%, rgba(0,0,0,.94), rgba(0,0,0,.62) 46%, rgba(0,0,0,.20) 74%, transparent 90%);
+  filter:blur(10px)}
+.tray-lip{position:absolute;z-index:3;left:2%;right:2%;bottom:34px;height:24px;pointer-events:none;
+  background:radial-gradient(62% 100% at 50% 50%, rgba(246,209,203,.30), rgba(200,143,147,.15) 46%, transparent 80%);
+  filter:blur(8px)}
 .sc3-copy{grid-column:2;position:relative;max-width:520px}
 .sc3-num{position:absolute;top:-1.02em;inset-inline-start:-.03em;z-index:-1;font-family:'Anton',Impact,sans-serif;
   font-size:clamp(70px,9.6vw,148px);line-height:.8;color:transparent;
   -webkit-text-stroke:1px rgba(197,139,60,.26);pointer-events:none}
 .sc3-copy h2{font-size:clamp(1.9rem,4.4vw,3.2rem);margin-top:10px;letter-spacing:-.025em;line-height:1.1}
 /* --- scene 03 : the tray is a product carousel --- */
-#trayShot{position:relative;width:100%;overflow:hidden;border-radius:7px;aspect-ratio:9/7;background:#15110e;touch-action:pan-y}
+#trayShot{position:relative;z-index:1;width:100%;overflow:hidden;border-radius:0;aspect-ratio:9/7;touch-action:pan-y}
 #trayShot .h-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
   will-change:opacity,transform,filter;backface-visibility:hidden}
 #trayShot .h-shot.on{opacity:1}
@@ -497,6 +505,9 @@ ul,dl,dd,dt{list-style:none;margin:0;padding:0}
   .sc3-copy{grid-column:auto;max-width:none}
   .sc3-copy h2{font-size:clamp(1.7rem,7vw,2.2rem)}
   .sc3-num{font-size:clamp(62px,17vw,104px);top:-.9em}
+  #trayWrap .tray{padding:14px 14px 44px;border-radius:20px}
+  .tray-lip{bottom:26px;height:20px}
+  .tray-contact{top:84%;height:10%;filter:blur(9px)}
   .h-arrow{width:40px;height:40px;margin-top:-20px}
   .h-arrow svg{width:18px;height:18px}
   .h-prev{right:8px}
@@ -591,13 +602,16 @@ ul,dl,dd,dt{list-style:none;margin:0;padding:0}
       <div class="sc3" id="sc3">
         <div class="tray-wrap" id="trayWrap">
           <div class="tray">
+            <span class="tray-floor" aria-hidden="true"></span>
+            <span class="tray-contact" aria-hidden="true"></span>
             <div class="tray-shot" id="trayShot">
-              <img class="h-shot on" id="trayImg" src="assets/hero-01.jpg" alt="دبل شيز برجر"
+              <img class="h-shot on" id="trayImg" src="assets/hero-01.webp" alt="دبل شيز برجر"
                    width="1000" height="780" fetchpriority="high" decoding="async">
-              <img class="h-shot" data-src="assets/hero-02.jpg" alt="كرسبي تشيكن مقرمش" width="1000" height="780" decoding="async">
-              <img class="h-shot" data-src="assets/hero-03.jpg" alt="سموكي بي بي كيو" width="1000" height="780" decoding="async">
+              <img class="h-shot" data-src="assets/hero-02.webp" alt="كرسبي تشيكن مقرمش" width="1000" height="780" decoding="async">
+              <img class="h-shot" data-src="assets/hero-03.webp" alt="سموكي بي بي كيو" width="1000" height="780" decoding="async">
               <span class="tray-sweep" id="traySweep" aria-hidden="true"></span>
             </div>
+            <span class="tray-lip" aria-hidden="true"></span>
           </div>
           <div class="sc3-nav">
             <button class="h-arrow h-prev" id="hPrev" type="button" aria-label="المنتج السابق" aria-controls="trayShot">

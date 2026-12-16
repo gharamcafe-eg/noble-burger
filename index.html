@@ -1282,8 +1282,9 @@ function simple(n){
   imgs.forEach(function(im,i){ im.classList.toggle("on", i===n); });
   cur=n; paint(n); busy=false;
 }
-function go(dir){
+function go(dir,side){
   if(busy) return;
+  if(side===undefined) side=dir;   /* which way the new photo enters, and which way the light travels */
   var tl0=window.__cine;
   if(tl0 && tl0.progress && tl0.progress()<0.995) return;   /* let the opening finish first */
   var n=(cur+dir+N)%N;
@@ -1298,12 +1299,12 @@ function go(dir){
       busy=false;
       setTimeout(function(){ imgs.forEach(load); },260);
     }});
-    g.set(to,{zIndex:2,opacity:0,x:dir>0?64:-64,scale:.9,filter:"blur(16px)"});
+    g.set(to,{zIndex:2,opacity:0,x:side>0?64:-64,scale:.9,filter:"blur(16px)"});
     g.set(from,{zIndex:1});
-    tl.to(from,{opacity:0,x:dir>0?-40:40,scale:1.1,filter:"blur(11px)",duration:.5,ease:"power2.in"},0)
+    tl.to(from,{opacity:0,x:side>0?-40:40,scale:1.1,filter:"blur(11px)",duration:.5,ease:"power2.in"},0)
       .to(to,{opacity:1,x:0,scale:1,filter:"blur(0px)",duration:.95,ease:"power3.out"},.16)
-      .fromTo(sweep,{xPercent:dir>0?-150:150,opacity:0},
-                    {xPercent:dir>0?150:-150,opacity:1,duration:.95,ease:"power2.inOut",
+      .fromTo(sweep,{xPercent:side>0?-150:150,opacity:0},
+                    {xPercent:side>0?150:-150,opacity:1,duration:.95,ease:"power2.inOut",
                      onComplete:function(){ g.set(sweep,{opacity:0}); }},.08)
       .to(wrap,{scale:1.013,duration:.5,ease:"power2.out",yoyo:true,repeat:1},0)
       .to(kids,{opacity:0,y:-7,duration:.13,stagger:.012,ease:"power1.in"},.42)
@@ -1319,22 +1320,22 @@ function go(dir){
    #hNext is the button on the LEFT and goes to the PREVIOUS one. dir always follows the
    side pressed, so the incoming photo enters from that side and the light travels that way. */
 var right=$("#hPrev"), left=$("#hNext");
-if(right) right.addEventListener("click",function(e){ e.preventDefault(); go(1); });
-if(left) left.addEventListener("click",function(e){ e.preventDefault(); go(-1); });
+if(right) right.addEventListener("click",function(e){ e.preventDefault(); go(1,1); });   /* next, enters from the right */
+if(left) left.addEventListener("click",function(e){ e.preventDefault(); go(-1,-1); });  /* previous, enters from the left */
 document.addEventListener("keydown",function(e){
   var t=e.target; if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
   var c=$("#sc3"); if(!c) return;
   var r=c.getBoundingClientRect();
   if(r.bottom<0||r.top>innerHeight) return;
-  if(e.key==="ArrowRight"){ go(1); }
-  else if(e.key==="ArrowLeft"){ go(-1); }
+  if(e.key==="ArrowRight"){ go(1,1); }
+  else if(e.key==="ArrowLeft"){ go(-1,-1); }
 });
 var sx=null;
 shot.addEventListener("touchstart",function(e){ sx=e.touches[0].clientX; },{passive:true});
 shot.addEventListener("touchend",function(e){
   if(sx===null) return;
   var dx=e.changedTouches[0].clientX-sx; sx=null;
-  if(Math.abs(dx)>44) go(dx<0?1:-1);
+  if(Math.abs(dx)>44){ var d=dx<0?1:-1; go(d,d); }
 },{passive:true});
 var sd=!!(navigator.connection&&navigator.connection.saveData);
 if(!sd) setTimeout(function(){ load(imgs[1]); },4600);

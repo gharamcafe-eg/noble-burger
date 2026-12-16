@@ -96,8 +96,8 @@ ul,dl,dd,dt{list-style:none;margin:0;padding:0}
 .hero-cta{display:flex;flex-wrap:wrap;gap:11px;margin-top:26px}
 .hero-meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:30px;font-size:12px;color:var(--taupe)}
 .hero-meta b{display:block;font-family:'Alexandria';font-size:15px;color:var(--ivory);font-weight:600;margin-bottom:2px}
-.hero-art{position:relative;display:flex;justify-content:center;align-items:flex-start;padding:6px 0 10px}
-.hero-art img{width:min(72%,320px);filter:drop-shadow(0 34px 34px rgba(0,0,0,.72));animation:float 7s ease-in-out infinite}
+.hero-art{position:relative;display:flex;justify-content:center;align-items:flex-start;padding:2px 0 4px}
+.hero-art img{height:clamp(160px,25vh,250px);width:auto;max-width:100%;filter:drop-shadow(0 34px 34px rgba(0,0,0,.72));animation:float 7s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-14px) rotate(1deg)}}
 .badge-disc{position:absolute;inset-inline-end:0;top:4%;width:76px;height:76px;border-radius:50%;background:var(--burgundy);border:1px solid rgba(197,139,60,.6);display:grid;place-items:center;text-align:center;box-shadow:0 16px 30px -14px rgba(0,0,0,.9);transform:rotate(9deg)}
 .badge-disc b{font-family:'Alexandria';font-size:17px;line-height:1;color:#FBEFE2}
@@ -108,7 +108,7 @@ ul,dl,dd,dt{list-style:none;margin:0;padding:0}
   .hero-copy{grid-area:copy;align-self:end}
   .hero-rest{grid-area:rest;align-self:start}
   .hero-art{grid-area:art;align-self:center}
-  .hero-art img{width:min(94%,500px)}
+  .hero-art img{height:min(62vh,520px);width:auto;max-width:100%}
   .badge-disc{width:96px;height:96px;top:4%;inset-inline-end:6%}
   .badge-disc b{font-size:21px}
   .badge-disc span{font-size:9.5px}
@@ -386,7 +386,7 @@ ul,dl,dd,dt{list-style:none;margin:0;padding:0}
         <h1>برجر <em>على أصوله</em><br>من الشواية للسفرة</h1>
       </div>
       <div class="hero-art">
-        <img src="assets/burger.png" alt="برجر نوبل المفتوح بالطبقات" fetchpriority="high" width="458" height="697">
+        <img src="assets/hero-burger.png" alt="برجر نوبل المفتوح بالطبقات" fetchpriority="high" width="960" height="1250">
         <span class="badge-disc"><span><b>١٠٪</b><span>خصم على أول طلب</span></span></span>
       </div>
       <div class="hero-rest">

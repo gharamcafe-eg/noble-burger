@@ -855,7 +855,7 @@ body.cart-on .toast{top:14px;bottom:auto;transform:translate(-50%,0)}
       </div>
       <div><h5>روابط</h5><ul><li><a href="#menu">المنيو</a></li><li><a href="#offer">العروض</a></li><li><a href="#about">عننا</a></li><li><a href="#contact">اتصل بنا</a></li></ul></div>
       <div><h5>المواعيد</h5><ul><li>السبت – الخميس · ١٢ ظ – ٢ ص</li><li>الجمعة · ٢ ظ – ٢ ص</li><li>التوصيل ٣٠–٤٥ دقيقة</li></ul></div>
-      <div><h5>تواصل</h5><ul><li><button type="button" class="linkbtn" id="enqOpen2">نموذج استفسار</button></li><li class="muted-note">نسخة تجريبية — مفيش رقم تليفون لحد ما المطعم يفتح</li><li>مدينة نصر، القاهرة</li><li>الكاش عند الباب</li></ul></div>
+      <div><h5>تواصل</h5><ul><li><a href="https://wa.me/201229137671" target="_blank" rel="noopener">واتساب</a></li><li><a href="tel:+201229137671" dir="ltr">0122 913 7671</a></li><li><button type="button" class="linkbtn" id="enqOpen2">نموذج استفسار</button></li><li>مدينة نصر، القاهرة</li><li>الكاش عند الباب</li></ul></div>
     </div>
     <div class="foot-bottom"><span>© ٢٠٢٦ نوبل برجر · كل الحقوق محفوظة</span><span>صور من <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash و Pexels</a></span></div>
   </div>
@@ -873,7 +873,7 @@ body.cart-on .toast{top:14px;bottom:auto;transform:translate(-50%,0)}
   <div class="enq-card" role="dialog" aria-modal="true" aria-labelledby="enqTitle">
     <button class="x" id="enqClose" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <h3 id="enqTitle">اتكلم معانا</h3>
-    <p class="hint">اكتب سؤالك أو حجزك وهنرد عليك. النسخة دي تجريبية، فمفيش رسالة بتتبعت لحد دلوقتي.</p>
+    <p class="hint">اكتب سؤالك أو حجزك، والاستفسار هيتبعت على واتساب عندنا على طول.</p>
     <form id="enqForm" novalidate>
       <div class="field" data-f="ename"><label for="ename">الاسم</label><input id="ename" name="ename" autocomplete="name" placeholder="اسمك"><span class="err">اكتب اسمك</span></div>
       <div class="field" data-f="ephone"><label for="ephone">الموبايل (اختياري)</label><input id="ephone" name="ephone" inputmode="numeric" dir="ltr" placeholder="01xxxxxxxxx"><span class="err">رقم مصري من ١١ رقم يبدأ بـ 01</span></div>
@@ -1046,11 +1046,14 @@ function place(){
   if(!ok){ toast("راجع البيانات الناقصة"); return; }
   var sub=subtotal(), disc=Math.round(sub*0.1), del=sub-disc>=FREE?0:DELIV, tot=sub-disc+del;
   var id="NB-"+String(Math.floor(1000+Math.random()*9000));
+  var lines=cartLines().map(function(l){ return ar(l.qty)+"× "+l.name+(l.size?" · "+l.size:"")+(l.extras.length?" + "+l.extras.join(" + "):""); }).join("\n");
+  var wa="https://wa.me/201229137671?text="+encodeURIComponent("طلب جديد من موقع نوبل برجر\n"+id+"\n"+lines+"\nالإجمالي: "+ar(tot)+" جنيه\n"+name+" · "+phone+"\n"+addr+(note?"\nملاحظات: "+note:""));
   view="done";
   $("#cartBody").innerHTML='<div class="done-wrap"><div class="done-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 13 4.5 4.5L19 8"/></svg></div>'+
-    '<h3>طلبك اتسجل</h3><p>رقم الطلب <b class="lat">'+id+'</b><br>نسخة تجريبية: الطلب متسجل على الموقع بس ومتبعتش لأي مطعم.</p>'+
+    '<h3>طلبك اتسجل</h3><p>رقم الطلب <b class="lat">'+id+'</b><br>نسخة تجريبية — الطلب بيتبعت على واتساب بتاعنا، ومش بيروح لمطعم.</p>'+
     '<div class="recap"><div><span>الاسم</span><b>'+name+'</b></div><div><span>العنوان</span><b>'+addr+'</b></div><div><span>الإجمالي</span><b>'+ar(tot)+' جنيه</b></div><div><span>الدفع</span><b>كاش عند الباب</b></div></div>'+
-    '<button class="btn btn-gold" style="width:100%" id="doneEnq">عندك سؤال؟ ابعت استفسار</button>'+
+    '<a class="btn btn-gold" style="width:100%" target="_blank" rel="noopener" href="'+wa+'">ابعت الطلب على واتساب</a>'+
+    '<button class="btn btn-ghost" id="doneEnq" style="width:100%;margin-top:8px">عندك سؤال؟ ابعت استفسار</button>'+
     '<button class="btn btn-ghost" id="newOrder" style="width:100%;margin-top:8px">اطلب تاني</button></div>';
   $("#cartFoot").innerHTML="";
   cart={}; save(); paint(); $("#cartMeta").textContent="تم الطلب";
@@ -1395,11 +1398,13 @@ window.__hero={go:go,index:function(){return cur;}};
       var f=form.querySelector('.field[data-f="'+t[0]+'"]'); if(!f) return; f.classList.toggle('bad',!t[1]); if(!t[1]) ok=false;
     });
     if(!ok) return;
+    var wa='https://wa.me/201229137671?text='+encodeURIComponent('استفسار من موقع نوبل برجر\nالاسم: '+name+(phone?'\nالموبايل: '+phone:'')+'\n'+msg);
     form.hidden=true;
     done.hidden=false;
     done.innerHTML='<p><b>تم</b> — شكرًا يا '+name.replace(/[<>&]/g,'')+'.</p>'+
-      '<p class="muted-note">نسخة تجريبية: الاستفسار متسجل هنا بس ومتبعتش لأي حد، ومفيش رقم تليفون على السايت لسه.</p>'+
-      '<button class="btn btn-ghost" type="button" id="enqDone2" style="width:100%;margin-top:10px">اقفل</button>';
+      '<p class="muted-note">دوس على الزرار وهيفتح واتساب عندنا والرسالة جاهزة — ابعت وهنرد عليك.</p>'+
+      '<a class="btn btn-gold" href="'+wa+'" target="_blank" rel="noopener" style="width:100%;margin-top:10px">افتح واتساب وابعت الاستفسار</a>'+
+      '<button class="btn btn-ghost" type="button" id="enqDone2" style="width:100%;margin-top:8px">اقفل</button>';
     document.getElementById('enqDone2').addEventListener('click',close);
   });
 })();
